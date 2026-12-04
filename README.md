@@ -4,6 +4,8 @@
 
 Whisk & Reverie is a full-stack cake shop. Customers can browse, customise and order celebration cakes. The shop team uses a private studio to manage the catalogue, orders and payments.
 
+[Live storefront on Vercel](https://whisk-and-reverie.vercel.app/) · [Frontend source](frontend/)
+
 The storefront uses React 19, Vite 7, Tailwind CSS 4, Motion and React Router 7. The backend is a Laravel 12 JSON API with Sanctum authentication. Local development uses SQLite.
 
 ## Features
