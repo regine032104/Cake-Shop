@@ -1,0 +1,11 @@
+.env
+.env.*
+.vercel
+.phpunit.result.cache
+node_modules
+vendor
+tests
+database/*.sqlite*
+storage/logs/*.log
+storage/*.key
+bootstrap/cache/*.php

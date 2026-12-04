@@ -4,7 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://whisk-and-reverie-api.vercel.app/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://whisk-and-reverie-api.onrender.com/api/:path*" },
     { "source": "/((?!assets/|icons/|favicon.svg|manifest.webmanifest|robots.txt|sitemap.xml).*)", "destination": "/index.html" }
   ],
   "headers": [
