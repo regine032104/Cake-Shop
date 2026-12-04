@@ -1,0 +1,16 @@
+{
+  "name": "Whisk & Reverie — Artisan Cake Studio",
+  "short_name": "Whisk & Reverie",
+  "description": "Hand-finished celebration cakes, baked to order. Sweet moments, beautifully crafted.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFF8F0",
+  "theme_color": "#672D40",
+  "lang": "en-PH",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

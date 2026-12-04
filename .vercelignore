@@ -1,0 +1,12 @@
+# Never upload local secrets, dependencies or build output to Vercel.
+**/.env
+**/.env.*
+!**/.env.example
+**/.vercel
+**/node_modules
+**/vendor
+**/*.sqlite*
+frontend/dist
+backend/tests
+backend/storage/logs
+.claude

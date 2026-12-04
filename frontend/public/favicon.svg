@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Whisk &amp; Reverie</title>
+  <symbol id="seal" viewBox="0 0 64 64">
+    <path d="M32.00 5.00A3.2 3.2 0 0 1 41.23 6.63A3.2 3.2 0 0 1 49.36 11.32A3.2 3.2 0 0 1 55.38 18.50A3.2 3.2 0 0 1 58.59 27.31A3.2 3.2 0 0 1 58.59 36.69A3.2 3.2 0 0 1 55.38 45.50A3.2 3.2 0 0 1 49.36 52.68A3.2 3.2 0 0 1 41.23 57.37A3.2 3.2 0 0 1 32.00 59.00A3.2 3.2 0 0 1 22.77 57.37A3.2 3.2 0 0 1 14.64 52.68A3.2 3.2 0 0 1 8.62 45.50A3.2 3.2 0 0 1 5.41 36.69A3.2 3.2 0 0 1 5.41 27.31A3.2 3.2 0 0 1 8.62 18.50A3.2 3.2 0 0 1 14.64 11.32A3.2 3.2 0 0 1 22.77 6.63A3.2 3.2 0 0 1 32.00 5.00Z" fill="#672D40"/>
+    <circle cx="32" cy="32" r="21.5" fill="none" stroke="#D4B483" stroke-width="1" stroke-dasharray="1.5 2.2"/>
+    <g transform="rotate(-28 32 32)" fill="none" stroke="#FFF8F0" stroke-linecap="round" stroke-width="2">
+      <path d="M32 38 C23.5 31 23.5 17.5 32 13 C40.5 17.5 40.5 31 32 38Z"/>
+      <path d="M32 38 C28 31 28 18.5 32 14.2 C36 18.5 36 31 32 38Z" stroke-width="1.5"/>
+      <path d="M32 14.2 V38" stroke-width="1.2"/>
+      <path d="M32 38.5 V50" stroke-width="3.4"/>
+    </g>
+    <circle cx="45.5" cy="19" r="1.8" fill="#D4B483"/>
+  </symbol>
+  <use href="#seal"/>
+</svg>
