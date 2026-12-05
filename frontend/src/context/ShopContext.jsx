@@ -40,11 +40,17 @@ export function ShopProvider({ children }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id]);
 
+  // Signing out leaves nothing of the account behind in this browser: bag and wishlist both empty.
   useEffect(() => {
-    const clear = () => setWishlist([]);
+    const clear = () => {
+      setWishlist([]);
+      setCart([]);
+      setCartOpen(false);
+      setLastAdded(null);
+    };
     window.addEventListener("wr:logout", clear);
     return () => window.removeEventListener("wr:logout", clear);
-  }, [setWishlist]);
+  }, [setWishlist, setCart]);
 
   const addToCart = useCallback(
     (item, { silent = false, open = true } = {}) => {

@@ -624,24 +624,12 @@ function Profile() {
 
 export default function Account() {
   useSeo({ title: "Your account", noindex: true });
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
+  const { user } = useAuth();
   return (
-    <div className="container-page py-8 md:py-12">
-      <div className="no-print flex flex-col gap-2 border-b hairline pb-8 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="eyebrow">Your account</p>
-          <h1 className="display-md mt-2">Hello, {user.first_name}.</h1>
-        </div>
-        <button
-          onClick={async () => {
-            await logout();
-            navigate("/");
-          }}
-          className="btn btn-ghost self-start px-0 text-sm md:self-auto"
-        >
-          <LogOut size={15} /> Sign out
-        </button>
+    <div className="container-page container-wide py-8 md:py-12">
+      <div className="no-print border-b hairline pb-8">
+        <p className="eyebrow">Your account</p>
+        <h1 className="display-md mt-2">Hello, {user.first_name}.</h1>
       </div>
       <div className="mt-8 grid gap-10 lg:grid-cols-[220px_1fr]">
         <nav aria-label="Account" className="no-print no-scrollbar -mx-1 flex gap-1 overflow-x-auto px-1 lg:flex-col">

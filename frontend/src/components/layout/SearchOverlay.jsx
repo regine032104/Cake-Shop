@@ -53,9 +53,9 @@ export default function SearchOverlay({ open, onClose }) {
         <motion.div className="fixed inset-0 z-[90]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-modal="true" aria-label="Search">
           <div className="absolute inset-0 bg-cocoa/40" onClick={onClose} />
           <motion.div className="relative bg-cream shadow-2xl" initial={{ y: -30 }} animate={{ y: 0 }} exit={{ y: -30 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
-            <div className="container-page py-6 md:py-10">
-              <form onSubmit={submit} className="flex items-center gap-4 border-b border-cocoa pb-3">
-                <Search size={24} className="shrink-0 text-berry" aria-hidden="true" />
+            <div className="container-page py-4 md:py-6">
+              <form onSubmit={submit} className="flex items-center gap-3 border-b border-cocoa/60 pb-2">
+                <Search size={18} className="shrink-0 text-berry" aria-hidden="true" />
                 <label htmlFor="site-search" className="sr-only">
                   Search cakes
                 </label>
@@ -66,16 +66,17 @@ export default function SearchOverlay({ open, onClose }) {
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   placeholder="Search flavours, occasions, styles…"
-                  className="w-full bg-transparent font-display text-2xl outline-none placeholder:text-cocoa/35 md:text-4xl"
+                  className="w-full min-w-0 bg-transparent py-1.5 text-base outline-none placeholder:text-cocoa/40 md:text-lg"
                   autoComplete="off"
+                  enterKeyHint="search"
                 />
-                <button type="button" onClick={onClose} className="grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-paper" aria-label="Close search">
-                  <X size={22} />
+                <button type="button" onClick={onClose} className="grid h-10 w-10 shrink-0 place-items-center rounded-full hover:bg-paper" aria-label="Close search">
+                  <X size={18} />
                 </button>
               </form>
               {q.trim().length < 2 ? (
-                <div className="mt-6">
-                  <p className="eyebrow mb-3">Popular searches</p>
+                <div className="mt-4">
+                  <p className="eyebrow mb-2.5">Popular searches</p>
                   <div className="flex flex-wrap gap-2">
                     {SUGGESTIONS.map((s) => (
                       <button key={s} className="chip" onClick={() => setQ(s)}>
@@ -85,7 +86,7 @@ export default function SearchOverlay({ open, onClose }) {
                   </div>
                 </div>
               ) : (
-                <div className="mt-6" aria-live="polite">
+                <div className="mt-4 max-h-[70vh] overflow-y-auto" aria-live="polite">
                   {loading && <p className="text-sm text-cocoa-soft">Searching…</p>}
                   {!loading && results.length === 0 && <p className="text-cocoa-soft">No cakes match “{q}”. Try a flavour like ube or chocolate — or design your own.</p>}
                   <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

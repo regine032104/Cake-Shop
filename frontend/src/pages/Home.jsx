@@ -1,13 +1,14 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowRight, ArrowLeft, ArrowUpRight, Gift, Ruler, Sparkles, CalendarHeart } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Gift, Ruler, Sparkles, CalendarHeart } from "lucide-react";
 import { useFetch } from "../hooks/useFetch";
 import { useShop } from "../context/ShopContext";
 import { useSeo } from "../lib/seo";
 import { formatPeso } from "../lib/format";
 import { BRAND_IMAGES, FAQS, OCCASIONS, PROCESS } from "../lib/content";
 import { Accordion, CardSkeleton, Img, Reveal, SectionHeading, Stars } from "../components/ui";
+import Rail from "../components/ui/Rail";
 import { CircleBadge, Ornament, ScallopEdge, Seal } from "../components/brand/Brand";
 import { ProductCard } from "../components/shop/ProductCard";
 import CakePreview from "../components/builder/CakePreview";
@@ -96,9 +97,7 @@ function Marquee() {
 }
 
 function OccasionRail({ categories }) {
-  const rail = useRef(null);
   const covers = Object.fromEntries((categories || []).map((c) => [c.slug, c.cover]));
-  const scroll = (dir) => rail.current?.scrollBy({ left: dir * rail.current.clientWidth * 0.8, behavior: "smooth" });
   return (
     <section className="py-20 md:py-28" aria-labelledby="occasion-title">
       <div className="container-page">
@@ -109,19 +108,9 @@ function OccasionRail({ categories }) {
               For every reason to <em className="text-berry italic">gather</em>
             </span>
           }
-          action={
-            <div className="hidden gap-2 md:flex">
-              <button className="grid h-12 w-12 place-items-center rounded-full border hairline hover:bg-cocoa hover:text-cream" onClick={() => scroll(-1)} aria-label="Scroll occasions left">
-                <ArrowLeft size={18} />
-              </button>
-              <button className="grid h-12 w-12 place-items-center rounded-full border hairline hover:bg-cocoa hover:text-cream" onClick={() => scroll(1)} aria-label="Scroll occasions right">
-                <ArrowRight size={18} />
-              </button>
-            </div>
-          }
         />
       </div>
-      <div ref={rail} className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[max(1.1rem,calc((100vw-1320px)/2+2.75rem))] md:gap-6">
+      <Rail label="Shop by occasion" className="mt-10">
         {OCCASIONS.map((o, i) => (
           <Link key={o.value} to={`/shop?occasion=${encodeURIComponent(o.value)}`} className="group w-[62vw] shrink-0 snap-start sm:w-[38vw] md:w-[24vw] lg:w-[19vw]">
             <div className={`overflow-hidden ${i % 2 ? "rounded-xs" : "arch"}`}>
@@ -137,7 +126,7 @@ function OccasionRail({ categories }) {
             <p className="text-sm text-cocoa-soft">{o.note}</p>
           </Link>
         ))}
-      </div>
+      </Rail>
     </section>
   );
 }
@@ -192,9 +181,7 @@ function Signature() {
 
 function ProductRail({ title, eyebrow, params, link, linkLabel, dark = false }) {
   const { data, loading } = useFetch("/products", { params });
-  const rail = useRef(null);
   const items = data?.data || [];
-  const scroll = (dir) => rail.current?.scrollBy({ left: dir * rail.current.clientWidth * 0.8, behavior: "smooth" });
   return (
     <section className={`py-20 md:py-28 ${dark ? "bg-berry text-cream" : ""}`}>
       <div className="container-page">
@@ -203,26 +190,20 @@ function ProductRail({ title, eyebrow, params, link, linkLabel, dark = false }) 
             <p className={`eyebrow mb-4 ${dark ? "text-gold" : ""}`}>{eyebrow}</p>
             <h2 className={`display-lg ${dark ? "text-cream" : ""}`}>{title}</h2>
           </div>
-          <div className="flex items-center gap-3">
+          <div>
             <Link to={link} className={`btn btn-sm ${dark ? "btn-light" : "btn-outline"}`}>
               {linkLabel}
             </Link>
-            <button className={`hidden h-11 w-11 place-items-center rounded-full border md:grid ${dark ? "border-cream/30 hover:bg-cream hover:text-berry" : "hairline hover:bg-cocoa hover:text-cream"}`} onClick={() => scroll(-1)} aria-label="Scroll left">
-              <ArrowLeft size={17} />
-            </button>
-            <button className={`hidden h-11 w-11 place-items-center rounded-full border md:grid ${dark ? "border-cream/30 hover:bg-cream hover:text-berry" : "hairline hover:bg-cocoa hover:text-cream"}`} onClick={() => scroll(1)} aria-label="Scroll right">
-              <ArrowRight size={17} />
-            </button>
           </div>
         </div>
       </div>
-      <div ref={rail} className={`no-scrollbar mt-10 flex snap-x gap-4 overflow-x-auto px-[max(1.1rem,calc((100vw-1320px)/2+2.75rem))] md:gap-6 ${dark ? "[&_h3]:text-cream [&_p]:text-cream/80" : ""}`}>
+      <Rail label={eyebrow} snap="proximity" className={`mt-10 ${dark ? "[&_h3]:text-cream [&_p]:text-cream/80" : ""}`}>
         {(loading ? Array.from({ length: 5 }) : items).map((p, i) => (
           <div key={p?.id || i} className="w-[64vw] shrink-0 snap-start sm:w-[40vw] md:w-[28vw] lg:w-[22vw]">
             {p ? <ProductCard product={p} sizes="(min-width: 1024px) 22vw, 64vw" /> : <CardSkeleton />}
           </div>
         ))}
-      </div>
+      </Rail>
     </section>
   );
 }

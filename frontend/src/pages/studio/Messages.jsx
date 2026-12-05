@@ -26,15 +26,15 @@ export default function Messages() {
       <StudioHeader title="Messages">Enquiries from the contact form. Reply from your email client.</StudioHeader>
       <Panel pad={false}>
         {error ? (
-          <div className="p-6"><ErrorState message={error} onRetry={reload} /></div>
+          <div className="py-6"><ErrorState message={error} onRetry={reload} /></div>
         ) : (
           <>
-            {!loading && !data?.data?.length && <p className="px-4 py-10 text-center text-sm text-cocoa-soft">No messages yet.</p>}
-            <ul className={`divide-y hairline ${loading ? "opacity-50" : ""}`}>
+            {!loading && !data?.data?.length && <p className="py-12 text-center font-display text-lg text-cocoa-soft italic">No messages yet.</p>}
+            <ul className={`divide-y hairline ${data?.data?.length ? "border-y hairline" : ""} ${loading ? "opacity-50" : ""}`}>
               {(data?.data || []).map((m) => (
-                <li key={m.id} className={m.status === "new" ? "bg-rose-soft/30" : ""}>
+                <li key={m.id} className={m.status === "new" ? "relative before:absolute before:inset-y-4 before:-left-4 before:w-0.5 before:bg-berry" : ""}>
                   <button
-                    className="flex w-full items-start gap-4 p-5 text-left"
+                    className="flex w-full items-start gap-4 py-5 text-left"
                     onClick={() => {
                       setOpen(open === m.id ? null : m.id);
                       if (m.status === "new") mark(m, "read");
@@ -53,7 +53,7 @@ export default function Messages() {
                     <span className="shrink-0 text-xs text-cocoa-soft">{formatDateTime(m.created_at)}</span>
                   </button>
                   {open === m.id && (
-                    <div className="px-5 pb-5 pl-14">
+                    <div className="pb-5 pl-[2.375rem]">
                       <p className="text-sm whitespace-pre-line">{m.message}</p>
                       <div className="mt-4 flex gap-2">
                         <a className="btn btn-primary btn-sm" href={`mailto:${m.email}?subject=${encodeURIComponent(`Re: ${m.subject || "Your message to Whisk & Reverie"}`)}`}>

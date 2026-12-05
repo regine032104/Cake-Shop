@@ -1,7 +1,8 @@
 import { Suspense, useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { createPortal } from "react-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { Heart, Home, Menu, Search, ShoppingBag, Sparkles, Store, User, X, ArrowRight, Instagram, Facebook } from "lucide-react";
+import { Heart, Home, Menu, Search, ShoppingBag, Sparkles, Store, User, X, ArrowRight, Instagram, Facebook, Phone, Mail, MapPin, Clock, LogOut } from "lucide-react";
 import { useShop } from "../../context/ShopContext";
 import { useAuth } from "../../context/AuthContext";
 import { Logo, LoadingScreen, ScallopEdge, Seal } from "../brand/Brand";
@@ -47,11 +48,17 @@ function AnnouncementBar() {
 
 function Header({ onSearch }) {
   const { cartCount, setCartOpen, wishlist } = useShop();
-  const { user, isAdmin } = useAuth();
+  const { user, isAdmin, logout } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mega, setMega] = useState(null);
   const location = useLocation();
+  const navigate = useNavigate();
+  const signOut = async () => {
+    setMenuOpen(false);
+    await logout();
+    navigate("/");
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -129,6 +136,12 @@ function Header({ onSearch }) {
               <span className="absolute top-1 right-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-berry px-1 text-[0.66rem] font-semibold text-cream tabular-nums">{cartCount}</span>
             )}
           </button>
+          {user && (
+            <button onClick={signOut} className="ml-1 hidden h-11 items-center gap-2 rounded-full px-3 text-[0.86rem] font-medium tracking-wide hover:bg-paper hover:text-berry md:inline-flex" aria-label="Sign out">
+              <LogOut size={18} />
+              <span className="hidden lg:inline">Sign out</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -195,7 +208,8 @@ function Header({ onSearch }) {
         )}
       </AnimatePresence>
 
-      {/* mobile drawer */}
+      {/* mobile drawer — portalled to <body>: the header's backdrop-filter would otherwise trap this fixed layer inside the 68px bar */}
+      {createPortal(
       <AnimatePresence>
         {menuOpen && (
           <motion.div className="fixed inset-0 z-[70] lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -252,11 +266,18 @@ function Header({ onSearch }) {
                 <Link to={user ? (isAdmin ? "/studio" : "/account") : "/login"} className="btn btn-dark w-full">
                   {user ? (isAdmin ? "Open admin studio" : `Hello, ${user.first_name}`) : "Sign in or create account"}
                 </Link>
+                {user && (
+                  <button onClick={signOut} className="btn btn-outline mt-3 w-full">
+                    <LogOut size={16} /> Sign out
+                  </button>
+                )}
               </div>
             </motion.nav>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+        document.body,
+      )}
     </header>
   );
 }
@@ -269,40 +290,48 @@ function Footer() {
     <footer className="relative mt-24 bg-cocoa text-cream/85">
       <ScallopEdge className="absolute -top-3 text-cocoa" color="#49332C" flip />
       <div className="container-page grid gap-12 pt-20 pb-12 grid-cols-1 md:grid-cols-12">
-        <div className="md:col-span-4">
+        <div className="md:col-span-3">
           <Logo light />
           <p className="mt-6 max-w-xs font-display text-2xl leading-snug text-cream">Sweet moments, beautifully crafted.</p>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/70">
             An artisan cake studio baking to order in small batches. Every cake is finished by hand, two to three days before your celebration.
           </p>
-          <div className="mt-6 flex gap-2">
-            {b.instagram && (
-              <a href={b.instagram} target="_blank" rel="noreferrer noopener" className="grid h-10 w-10 place-items-center rounded-full border border-cream/25 hover:bg-cream hover:text-cocoa" aria-label="Instagram">
-                <Instagram size={17} />
-              </a>
-            )}
-            {b.facebook && (
-              <a href={b.facebook} target="_blank" rel="noreferrer noopener" className="grid h-10 w-10 place-items-center rounded-full border border-cream/25 hover:bg-cream hover:text-cocoa" aria-label="Facebook">
-                <Facebook size={17} />
-              </a>
-            )}
-          </div>
         </div>
         <FooterCol title="Shop" links={[["/shop", "All cakes"], ["/collections", "Collections"], ["/occasions", "Occasions"], ["/shop?collection=bestsellers", "Best-sellers"], ["/shop/seasonal", "Seasonal & limited"], ["/wishlist", "Wishlist"]]} />
         <FooterCol title="Studio" links={[["/design-your-cake", "Design your cake"], ["/find-your-cake", "Cake quiz"], ["/flavors", "Flavor discovery"], ["/size-guide", "Size guide"], ["/gift-a-cake", "Gift a cake"]]} />
         <FooterCol title="Help" links={[["/track", "Track an order"], ["/delivery", "Delivery & pickup"], ["/faq", "FAQ"], ["/contact", "Contact us"], ["/privacy", "Privacy"], ["/terms", "Terms"]]} />
-        <div className="md:col-span-2">
-          <p className="eyebrow mb-4 text-gold">Visit</p>
-          <address className="space-y-2 text-sm not-italic text-cream/75">
-            <p>{b.address}</p>
-            <p>{b.hours}</p>
-            {b.phone && <p>{b.phone}</p>}
+        <div className="md:col-span-3">
+          <p className="eyebrow mb-4 text-gold">Visit &amp; contact</p>
+          <address className="space-y-3 text-sm not-italic text-cream/75">
+            {b.address && <ContactLine icon={MapPin}>{b.address}</ContactLine>}
+            {b.hours && <ContactLine icon={Clock}>{b.hours}</ContactLine>}
+            {b.phone && (
+              <ContactLine icon={Phone}>
+                <a className="link-underline hover:text-cream" href={`tel:${b.phone.replace(/[^\d+]/g, "")}`}>
+                  {b.phone}
+                </a>
+              </ContactLine>
+            )}
             {b.email && (
-              <p>
-                <a className="link-underline" href={`mailto:${b.email}`}>
+              <ContactLine icon={Mail}>
+                <a className="link-underline break-all hover:text-cream" href={`mailto:${b.email}`}>
                   {b.email}
                 </a>
-              </p>
+              </ContactLine>
+            )}
+            {b.facebook && (
+              <ContactLine icon={Facebook}>
+                <a className="link-underline hover:text-cream" href={b.facebook} target="_blank" rel="noreferrer noopener">
+                  {socialHandle(b.facebook, "Facebook")}
+                </a>
+              </ContactLine>
+            )}
+            {b.instagram && (
+              <ContactLine icon={Instagram}>
+                <a className="link-underline hover:text-cream" href={b.instagram} target="_blank" rel="noreferrer noopener">
+                  {socialHandle(b.instagram, "Instagram")}
+                </a>
+              </ContactLine>
             )}
           </address>
         </div>
@@ -320,6 +349,25 @@ function Footer() {
       </div>
     </footer>
   );
+}
+
+function ContactLine({ icon: Icon, children }) {
+  return (
+    <p className="flex items-start gap-2.5">
+      <Icon size={15} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
+      <span className="min-w-0">{children}</span>
+    </p>
+  );
+}
+
+// "https://instagram.com/whiskandreverie" → "@whiskandreverie"; a bare domain falls back to the network's name.
+function socialHandle(url, fallback) {
+  try {
+    const first = new URL(url).pathname.split("/").filter(Boolean)[0];
+    return first && first !== "profile.php" ? `@${first.replace(/^@/, "")}` : fallback;
+  } catch {
+    return fallback;
+  }
 }
 
 function FooterCol({ title, links }) {

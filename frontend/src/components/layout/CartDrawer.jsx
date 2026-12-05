@@ -100,18 +100,18 @@ export default function CartDrawer() {
             role="dialog"
             aria-modal="true"
             aria-label="Your bag"
-            className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-cream outline-none"
+            className="absolute top-0 right-0 flex h-[100dvh] w-full max-w-md flex-col bg-cream outline-none"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="flex items-center justify-between border-b hairline px-6 py-5">
-              <h2 className="font-display text-2xl">
-                Your bag <span className="text-base text-cocoa-soft">({cartCount})</span>
+            <div className="flex items-center justify-between border-b hairline px-5 py-2 sm:px-6">
+              <h2 className="font-display text-lg">
+                Your bag <span className="font-sans text-sm text-cocoa-soft">({cartCount})</span>
               </h2>
-              <button onClick={() => setCartOpen(false)} className="-mr-2 grid h-11 w-11 place-items-center rounded-full hover:bg-paper" aria-label="Close bag">
-                <X size={20} />
+              <button onClick={() => setCartOpen(false)} className="-mr-2 grid h-10 w-10 place-items-center rounded-full hover:bg-paper" aria-label="Close bag">
+                <X size={18} />
               </button>
             </div>
             {cart.length === 0 ? (
@@ -119,9 +119,22 @@ export default function CartDrawer() {
                 <EmptyState
                   title="Your bag is waiting"
                   action={
-                    <Link to="/shop" className="btn btn-primary" onClick={() => setCartOpen(false)}>
-                      Explore the Collection
-                    </Link>
+                    <div className="flex flex-col items-center gap-2">
+                      <Link
+                        to="/shop"
+                        className="btn btn-primary"
+                        onClick={() => {
+                          setCartOpen(false);
+                          // Already on the shop? Closing the bag alone looks like nothing happened — bring the collection into view.
+                          if (location.pathname === "/shop") window.scrollTo({ top: 0, behavior: "smooth" });
+                        }}
+                      >
+                        Explore the Collection
+                      </Link>
+                      <Link to="/design-your-cake" className="btn btn-ghost btn-sm" onClick={() => setCartOpen(false)}>
+                        or design your own
+                      </Link>
+                    </div>
                   }
                 >
                   Every cake is baked to order — pick a favourite or design your own.
@@ -129,26 +142,26 @@ export default function CartDrawer() {
               </div>
             ) : (
               <>
-                <div className="border-b hairline bg-paper/60 px-6 py-4">
+                <div className="shrink-0 border-b hairline bg-paper/60 px-5 py-2.5 sm:px-6">
                   <FreeDeliveryMeter subtotal={cartEstimate} />
                 </div>
-                <ul className="flex-1 divide-y hairline overflow-y-auto px-6">
+                <ul className="min-h-0 flex-1 divide-y hairline overflow-y-auto px-5 sm:px-6">
                   {cart.map((item) => (
                     <CartLine key={item.key} item={item} compact />
                   ))}
                 </ul>
-                <div className="border-t hairline px-6 pt-5 pb-6 safe-bottom">
-                  <div className="flex items-baseline justify-between">
+                <div className="shrink-0 border-t hairline bg-cream px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
+                  <div className="flex items-baseline justify-between gap-3">
                     <span className="text-sm text-cocoa-soft">Estimated subtotal</span>
-                    <span className="font-display text-2xl tabular-nums">{formatPeso(cartEstimate)}</span>
+                    <span className="font-display text-xl tabular-nums">{formatPeso(cartEstimate)}</span>
                   </div>
-                  <p className="mt-1 text-xs text-cocoa-soft">Delivery, vouchers and gift options are confirmed at checkout.</p>
-                  <div className="mt-5 grid grid-cols-2 gap-3">
-                    <Link to="/cart" className="btn btn-outline">
+                  <p className="mt-0.5 text-[0.72rem] leading-snug text-cocoa-soft">Delivery, vouchers and gift options are confirmed at checkout.</p>
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                    <Link to="/cart" className="btn btn-outline btn-sm">
                       View bag
                     </Link>
-                    <Link to="/checkout" className="btn btn-primary">
-                      Checkout <ArrowRight size={16} />
+                    <Link to="/checkout" className="btn btn-primary btn-sm">
+                      Checkout <ArrowRight size={15} />
                     </Link>
                   </div>
                 </div>

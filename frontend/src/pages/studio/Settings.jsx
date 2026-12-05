@@ -99,8 +99,8 @@ function PaymentsForm({ initial }) {
             const m = form[id] || {};
             const err = (k) => errors[`${id}.${k}`];
             return (
-              <fieldset key={id} className="rounded-sm border hairline p-4">
-                <legend className="px-1 font-display text-lg">{name}</legend>
+              <fieldset key={id} className="border-t hairline pt-2 pb-1">
+                <legend className="pr-3 font-display text-lg">{name}</legend>
                 <Toggle checked={Boolean(m.enabled)} onChange={(v) => setM(id, "enabled", v)} label="Offer at checkout" />
                 {m.enabled && (
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -127,22 +127,23 @@ function PaymentsForm({ initial }) {
 
 export default function Settings({ group }) {
   const { data, error, reload } = useFetch("/admin/settings");
-  const content = group === "content";
+  const [title, intro] = {
+    content: ["Website content", "Edit the words customers see on the homepage and across the site."],
+    business: ["Business details", "Contact details, social links, opening hours and delivery pricing shown across the store."],
+    payments: ["Payment methods", "The ways customers can pay at checkout, and the account details they pay into."],
+  }[group];
   return (
     <>
-      <StudioHeader title={content ? "Website content" : "Business & payments"}>
-        {content ? "Edit the words customers see on the homepage and across the site." : "Contact details, delivery pricing and the payment methods offered at checkout."}
-      </StudioHeader>
+      <StudioHeader title={title}>{intro}</StudioHeader>
       {error ? (
         <ErrorState message={error} onRetry={reload} />
       ) : !data ? (
         <div className="skeleton h-96 rounded-sm" />
-      ) : content ? (
-        <ContentForm initial={data.content || {}} />
       ) : (
-        <div className="grid gap-6 xl:grid-cols-2">
-          <BusinessForm initial={data.business || {}} />
-          <PaymentsForm initial={data.payments || {}} />
+        <div className="max-w-4xl">
+          {group === "content" && <ContentForm initial={data.content || {}} />}
+          {group === "business" && <BusinessForm initial={data.business || {}} />}
+          {group === "payments" && <PaymentsForm initial={data.payments || {}} />}
         </div>
       )}
     </>

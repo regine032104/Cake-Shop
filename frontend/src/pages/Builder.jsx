@@ -160,6 +160,17 @@ export default function Builder() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const top = useRef(null);
+  const previewRef = useRef(null);
+  const [previewOut, setPreviewOut] = useState(false);
+
+  // Phones: once the big preview scrolls under the header, pin a small live copy so every pick stays visible.
+  useEffect(() => {
+    const el = previewRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setPreviewOut(!e.isIntersecting && e.boundingClientRect.top < 80), { rootMargin: "-80px 0px 0px 0px", threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [loading, error]);
 
   // Allow deep links like /design-your-cake?flavor=ube-macapuno&occasion=Wedding
   useEffect(() => {
@@ -269,10 +280,36 @@ export default function Builder() {
         {/* preview */}
         <aside className="lg:col-span-5" aria-label="Preview and price">
           <div className="lg:sticky lg:top-28">
-            <div className="relative overflow-hidden rounded-sm bg-rose-soft/70 px-4 pt-10 pb-4 sm:px-8">
+            <div ref={previewRef} className="relative overflow-hidden rounded-sm bg-rose-soft/70 px-4 pt-10 pb-4 sm:px-8">
               <span className="badge absolute top-3 left-3 bg-cream text-berry">Illustrative preview</span>
               <CakePreview config={config} options={o} className="mx-auto max-w-md" />
+              <p className="mt-1 text-center text-xs text-cocoa-soft">
+                {[info.shape, info.layers, info.frosting, info.palette, info.decoration].filter(Boolean).join(" · ")}
+              </p>
             </div>
+            <AnimatePresence>
+              {previewOut && (
+                <motion.div
+                  initial={{ y: -10, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -10, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="fixed inset-x-0 top-[68px] z-30 border-b hairline bg-cream/95 shadow-[0_10px_24px_-16px_rgb(73_51_44/.6)] backdrop-blur md:top-20 lg:hidden"
+                >
+                  <div className="container-page flex items-center gap-3 py-1.5">
+                    <button type="button" onClick={() => previewRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })} className="w-28 shrink-0 rounded-xs bg-rose-soft/70 px-1 sm:w-36" aria-label="Show the full preview">
+                      <CakePreview config={config} options={o} showLabel={false} showInside={false} />
+                    </button>
+                    <div className="min-w-0 flex-1 text-xs leading-snug">
+                      <p className="font-display text-lg tabular-nums">{formatPeso(price.total)}</p>
+                      <p className="truncate text-cocoa-soft">{[info.shape, info.size, info.layers].filter(Boolean).join(" · ")}</p>
+                      <p className="truncate text-cocoa-soft">{[info.flavor, info.filling].filter(Boolean).join(" · ")}</p>
+                      <p className="truncate text-cocoa-soft">{[info.frosting, info.palette].filter(Boolean).join(" · ")}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
             <div className="mt-4 flex items-end justify-between gap-4 border-b hairline pb-4">
               <div>
                 <p className="text-xs tracking-[0.18em] text-cocoa-soft uppercase">Estimated price</p>

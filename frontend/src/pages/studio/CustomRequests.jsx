@@ -111,11 +111,11 @@ export default function CustomRequests() {
     <>
       <StudioHeader title="Custom requests">Designs sent from the Design Studio for a quote, with reference images and event dates.</StudioHeader>
       <Panel pad={false}>
-        <div className="border-b hairline p-4">
+        <div className="pb-5">
           <Select label="Status" value={status} onChange={(v) => { setStatus(v); setPage(1); }} options={[["", "All statuses"], ...STATUSES.map((s) => [s, titleCase(s)])]} />
         </div>
         {error ? (
-          <div className="p-6"><ErrorState message={error} onRetry={reload} /></div>
+          <div className="py-6"><ErrorState message={error} onRetry={reload} /></div>
         ) : (
           <>
             <Table head={["Reference", "Customer", "Event date", "Design", { label: "Estimate", right: true }, "Status", "Received"]} loading={loading} empty={data && !data.data.length ? "No custom requests yet." : null}>

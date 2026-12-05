@@ -57,13 +57,13 @@ export default function Products() {
         Every cake in the catalogue: prices, sizes, flavours, availability and photos.
       </StudioHeader>
       <Panel pad={false}>
-        <div className="flex flex-wrap gap-2 border-b hairline p-4">
+        <div className="flex flex-wrap gap-2 pb-5">
           <SearchBox value={q} onChange={setQ} placeholder="Search cakes" />
           <Select label="Category" value={category} onChange={(v) => { setCategory(v); setPage(1); }} options={[["", "All categories"], ...categories.map((c) => [String(c.id), c.name])]} />
           <Select label="Availability" value={availability} onChange={(v) => { setAvailability(v); setPage(1); }} options={[["", "Any availability"], ...AVAILABILITY.map((a) => [a, titleCase(a)])]} />
         </div>
         {error ? (
-          <div className="p-6"><ErrorState message={error} onRetry={reload} /></div>
+          <div className="py-6"><ErrorState message={error} onRetry={reload} /></div>
         ) : (
           <>
             <Table head={["Cake", "Category", { label: "Price", right: true }, "Availability", "Flags", { label: "", right: true }]} loading={loading} empty={data && !data.data.length ? "No cakes match these filters." : null}>

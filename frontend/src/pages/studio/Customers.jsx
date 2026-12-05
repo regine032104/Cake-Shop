@@ -108,11 +108,11 @@ export default function Customers() {
     <>
       <StudioHeader title="Customers">Registered customers, their orders and lifetime value. Guest checkouts appear under Orders.</StudioHeader>
       <Panel pad={false}>
-        <div className="border-b hairline p-4">
+        <div className="pb-5">
           <SearchBox value={q} onChange={setQ} placeholder="Name or email" />
         </div>
         {error ? (
-          <div className="p-6">
+          <div className="py-6">
             <ErrorState message={error} onRetry={reload} />
           </div>
         ) : (

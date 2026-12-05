@@ -3,7 +3,7 @@ import { Printer } from "lucide-react";
 import { useFetch } from "../../hooks/useFetch";
 import { formatDate, formatPeso, METHOD_LABELS, titleCase } from "../../lib/format";
 import { ErrorState } from "../../components/ui";
-import { BarList, Panel, SalesChart, Select, Stat, StudioHeader } from "./kit";
+import { BarList, SalesChart, Section, Select, Stat, StatRow, StudioHeader } from "./kit";
 
 const iso = (d) => {
   const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
@@ -93,31 +93,29 @@ export default function Reports() {
           {[0, 1, 2, 3].map((i) => <div key={i} className="skeleton h-28 rounded-sm" />)}
         </div>
       ) : (
-        <div className={`space-y-6 ${loading ? "opacity-60" : ""}`}>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className={`space-y-14 ${loading ? "opacity-60" : ""}`}>
+          <StatRow>
             <Stat label="Revenue" value={formatPeso(s.revenue)} hint={`${formatDate(data.range.from, { month: "short", day: "numeric" })} – ${formatDate(data.range.to, { month: "short", day: "numeric", year: "numeric" })}`} />
             <Stat label="Orders" value={s.orders} hint={`${s.cancelled} cancelled`} />
             <Stat label="Average order" value={formatPeso(s.average_order)} />
             <Stat label="Discounts given" value={formatPeso(s.discounts)} />
-          </div>
+          </StatRow>
 
-          <Panel title={group === "month" ? "Revenue by month" : "Revenue by day"}>
-            <SalesChart series={series} unit={group === "month" ? "months" : "days"} dateFormat={group === "month" ? (d) => formatDate(d, { month: "short", year: "numeric" }) : undefined} />
-          </Panel>
+          <SalesChart heading={group === "month" ? "Revenue by month" : "Revenue by day"} width={1280} height={260} series={series} unit={group === "month" ? "months" : "days"} dateFormat={group === "month" ? (d) => formatDate(d, { month: "short", year: "numeric" }) : undefined} />
 
-          <div className="grid gap-6 lg:grid-cols-2">
-            <Panel title="Top cakes">
+          <div className="grid gap-x-14 gap-y-14 lg:grid-cols-2">
+            <Section title="Top cakes">
               <BarList rows={(data.top_products || []).map((p) => ({ label: p.name, value: Number(p.revenue), detail: `${p.qty} sold` }))} format={formatPeso} />
-            </Panel>
-            <Panel title="Revenue by category">
+            </Section>
+            <Section title="Revenue by category">
               <BarList rows={(data.by_category || []).map((c) => ({ label: c.category, value: Number(c.revenue), detail: `${c.qty} items` }))} format={formatPeso} />
-            </Panel>
-            <Panel title="Payment methods">
+            </Section>
+            <Section title="Payment methods">
               <BarList rows={(data.by_payment_method || []).map((m) => ({ label: METHOD_LABELS[m.payment_method] || titleCase(m.payment_method), value: Number(m.revenue), detail: `${m.orders} orders` }))} format={formatPeso} />
-            </Panel>
-            <Panel title="Delivery vs pickup">
+            </Section>
+            <Section title="Delivery vs pickup">
               <BarList rows={(data.by_fulfillment || []).map((f) => ({ label: titleCase(f.fulfillment), value: Number(f.orders) }))} format={(v) => `${v} orders`} />
-            </Panel>
+            </Section>
           </div>
         </div>
       )}

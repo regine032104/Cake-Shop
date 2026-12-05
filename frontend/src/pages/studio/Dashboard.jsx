@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import { AlertTriangle, ArrowRight, CalendarDays } from "lucide-react";
+import { ArrowRight, CalendarDays } from "lucide-react";
 import { formatDate, formatDateTime, formatPeso, METHOD_LABELS, PAYMENT_LABELS, STATUS_LABELS } from "../../lib/format";
 import { StatusPill } from "../../components/ui";
 import { LoadingScreen } from "../../components/brand/Brand";
-import { BarList, Panel, SalesChart, Stat, StudioHeader } from "./kit";
+import { BarList, SalesChart, Section, SectionLink, Stat, StatRow, StudioHeader } from "./kit";
 
 export default function Dashboard({ data }) {
   if (!data) return <LoadingScreen label="Counting the day's cakes…" />;
@@ -20,53 +20,57 @@ export default function Dashboard({ data }) {
 
   return (
     <>
-      <StudioHeader title="Good day at the studio." actions={<Link to="/studio/orders" className="btn btn-primary btn-sm">View orders</Link>}>
-        Live figures from your database · {formatDate(new Date(), { weekday: "long", month: "long", day: "numeric" })}
+      <StudioHeader
+        eyebrow={formatDate(new Date(), { weekday: "long", month: "long", day: "numeric" })}
+        title="Good day at the studio."
+        actions={
+          <Link to="/studio/orders" className="btn btn-primary btn-sm">
+            View orders
+          </Link>
+        }
+      >
+        Live figures from your orders, customers and kitchen.
       </StudioHeader>
 
       {alerts.length > 0 && (
-        <ul className="mb-6 grid gap-2 sm:grid-cols-2">
+        <div className="mb-10 flex flex-col gap-x-8 gap-y-2 border-l-2 border-gold py-1 pl-4 text-sm sm:flex-row sm:flex-wrap sm:items-center">
+          <span className="eyebrow text-gold-deep">Needs attention</span>
           {alerts.map(([text, to]) => (
-            <li key={text}>
-              <Link to={to} className="flex items-center gap-3 rounded-sm border border-gold/50 bg-gold/10 px-4 py-3 text-sm hover:bg-gold/20">
-                <AlertTriangle size={16} className="shrink-0 text-gold-deep" aria-label="Needs attention" />
-                <span className="flex-1">{text}</span>
-                <ArrowRight size={15} />
-              </Link>
-            </li>
+            <Link key={text} to={to} className="group inline-flex items-center gap-2 hover:text-berry">
+              <span className="link-underline pb-0.5">{text}</span>
+              <ArrowRight size={14} className="text-cocoa-soft transition-transform group-hover:translate-x-0.5 group-hover:text-berry" aria-hidden="true" />
+            </Link>
           ))}
-        </ul>
+        </div>
       )}
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Sales (all time)" value={formatPeso(t.sales)} hint="Excludes cancelled orders" />
-        <Stat label="Sales · last 30 days" value={formatPeso(t.sales_30d)} />
+      <StatRow>
+        <Stat label="Sales · all time" value={formatPeso(t.sales)} hint="Excludes cancelled orders" />
+        <Stat label="Sales · 30 days" value={formatPeso(t.sales_30d)} hint="Rolling 30 days" />
         <Stat label="Orders" value={t.orders} hint={`${t.pending} pending · ${t.in_progress} in progress`} />
         <Stat label="Customers" value={t.customers} hint={`${t.completed} orders completed`} />
-      </div>
+      </StatRow>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
-        <Panel title="Revenue · last 30 days" className="xl:col-span-2">
-          <SalesChart series={data.sales_series} />
-        </Panel>
-        <Panel title="Orders by status">
+      <div className="mt-14 grid gap-x-14 gap-y-14 xl:grid-cols-3">
+        <SalesChart heading="Revenue · last 30 days" className="xl:col-span-2" series={data.sales_series} />
+        <Section title="Orders by status">
           <BarList rows={statusRows} empty="No orders yet." />
-        </Panel>
+        </Section>
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
-        <Panel title="Upcoming bakes" className="xl:col-span-2" action={<Link to="/studio/orders?sort=schedule" className="text-xs text-berry underline underline-offset-4">Schedule view</Link>} pad={false}>
+      <div className="mt-14 grid gap-x-14 gap-y-14 xl:grid-cols-3">
+        <Section title="Upcoming bakes" className="xl:col-span-2" action={<SectionLink to="/studio/orders?sort=schedule">Schedule view</SectionLink>}>
           {data.upcoming?.length ? (
-            <ul className="divide-y hairline">
+            <ul className="-mt-2 divide-y hairline">
               {data.upcoming.map((o) => (
                 <li key={o.id}>
-                  <Link to={`/studio/orders/${o.id}`} className="flex items-center gap-4 px-5 py-3 text-sm hover:bg-paper/60">
-                    <span className="grid w-14 shrink-0 place-items-center rounded-xs bg-rose-soft py-1.5 text-center leading-tight">
-                      <span className="text-[0.62rem] tracking-wide text-berry uppercase">{formatDate(o.scheduled_date, { month: "short" })}</span>
-                      <span className="font-display text-xl">{formatDate(o.scheduled_date, { day: "numeric" })}</span>
+                  <Link to={`/studio/orders/${o.id}`} className="group flex items-center gap-5 py-4 text-sm">
+                    <span className="w-12 shrink-0 border-r hairline pr-4 text-center leading-none">
+                      <span className="block text-[0.62rem] font-semibold tracking-[0.2em] text-berry uppercase">{formatDate(o.scheduled_date, { month: "short" })}</span>
+                      <span className="mt-1 block font-display text-3xl">{formatDate(o.scheduled_date, { day: "numeric" })}</span>
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block font-medium">{o.customer_name}</span>
+                      <span className="block font-display text-lg leading-snug group-hover:text-berry">{o.customer_name}</span>
                       <span className="block text-xs text-cocoa-soft">
                         {o.order_number} · {o.fulfillment === "delivery" ? "Delivery" : "Pickup"} · {o.time_slot}
                       </span>
@@ -77,53 +81,55 @@ export default function Dashboard({ data }) {
               ))}
             </ul>
           ) : (
-            <p className="flex items-center gap-2 px-5 py-8 text-sm text-cocoa-soft">
+            <p className="flex items-center gap-2 py-6 text-sm text-cocoa-soft">
               <CalendarDays size={16} /> Nothing scheduled yet.
             </p>
           )}
-        </Panel>
-        <Panel title="Best-sellers">
+        </Section>
+        <Section title="Best-sellers">
           <BarList rows={(data.best_sellers || []).map((b) => ({ label: b.name, value: b.qty, detail: formatPeso(b.revenue) }))} format={(v) => `${v} sold`} />
-        </Panel>
+        </Section>
       </div>
 
-      <Panel title="Recent orders" className="mt-6" pad={false} action={<Link to="/studio/orders" className="text-xs text-berry underline underline-offset-4">All orders</Link>}>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] text-sm">
+      <Section title="Recent orders" className="mt-14" action={<SectionLink to="/studio/orders">All orders</SectionLink>}>
+        <div className="-mt-2 overflow-x-auto">
+          <table className="w-full min-w-[680px] text-sm">
             <thead>
-              <tr className="border-b hairline text-left text-xs tracking-[0.1em] text-cocoa-soft uppercase">
-                <th className="px-5 py-3">Order</th>
-                <th className="px-5 py-3">Customer</th>
-                <th className="px-5 py-3">Placed</th>
-                <th className="px-5 py-3">Payment</th>
-                <th className="px-5 py-3">Status</th>
-                <th className="px-5 py-3 text-right">Total</th>
+              <tr className="border-b hairline text-left">
+                {["Order", "Customer", "Placed", "Payment", "Status"].map((h) => (
+                  <th key={h} scope="col" className="eyebrow py-3 pr-6 text-[0.66rem] text-cocoa-soft">
+                    {h}
+                  </th>
+                ))}
+                <th scope="col" className="eyebrow py-3 text-right text-[0.66rem] text-cocoa-soft">
+                  Total
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y hairline">
               {data.recent_orders.map((o) => (
-                <tr key={o.id} className="hover:bg-paper/60">
-                  <td className="px-5 py-3">
-                    <Link to={`/studio/orders/${o.id}`} className="font-medium text-berry hover:underline">
+                <tr key={o.id} className="transition-colors hover:bg-paper/50">
+                  <td className="py-3.5 pr-6">
+                    <Link to={`/studio/orders/${o.id}`} className="font-medium text-berry hover:underline hover:underline-offset-4">
                       {o.order_number}
                     </Link>
                   </td>
-                  <td className="px-5 py-3">{o.customer_name}</td>
-                  <td className="px-5 py-3 text-cocoa-soft">{formatDateTime(o.created_at)}</td>
-                  <td className="px-5 py-3">
+                  <td className="py-3.5 pr-6">{o.customer_name}</td>
+                  <td className="py-3.5 pr-6 text-cocoa-soft">{formatDateTime(o.created_at)}</td>
+                  <td className="py-3.5 pr-6">
                     <span className="mr-2 text-cocoa-soft">{METHOD_LABELS[o.payment_method]}</span>
                     <StatusPill status={o.payment_status} map={PAYMENT_LABELS} />
                   </td>
-                  <td className="px-5 py-3">
+                  <td className="py-3.5 pr-6">
                     <StatusPill status={o.status} map={STATUS_LABELS} />
                   </td>
-                  <td className="px-5 py-3 text-right tabular-nums">{formatPeso(o.total)}</td>
+                  <td className="py-3.5 text-right font-display text-base tabular-nums">{formatPeso(o.total)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </Panel>
+      </Section>
     </>
   );
 }

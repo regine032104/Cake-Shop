@@ -13,27 +13,30 @@ export function ProductCard({ product, sizes = "(min-width: 1024px) 25vw, (min-w
   const flag = soldOut ? "Sold out" : product.availability === "limited" || product.is_seasonal ? "Limited" : product.availability === "made_to_order" ? "Made to order" : product.is_bestseller ? "Best-seller" : product.is_signature ? "Signature" : null;
 
   return (
-    <article className="group relative">
-      <Link to={`/cakes/${product.slug}`} className="block" aria-label={`${product.name}, from ${formatPeso(product.price)}`}>
-        <div className={`relative overflow-hidden ${arch ? "arch" : "rounded-xs"}`}>
-          <Img src={img?.url} alt={img?.alt || product.name} ratio="4 / 5" sizes={sizes} priority={priority} imgClassName="transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]" />
-          {alt && (
-            <Img src={alt.url} alt="" ratio="4 / 5" sizes={sizes} className="!absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
-          )}
-          {flag && (
-            <span className={`badge absolute top-3 left-3 ${soldOut ? "bg-cocoa text-cream" : "bg-cream/95 text-berry"}`}>{flag}</span>
-          )}
-        </div>
-      </Link>
-      <button
-        type="button"
-        onClick={() => toggleWishlist(product)}
-        className={`absolute top-2.5 right-2.5 grid h-10 w-10 place-items-center rounded-full bg-cream/90 backdrop-blur transition hover:bg-cream ${wished ? "text-berry" : "text-cocoa"}`}
-        aria-pressed={wished}
-        aria-label={wished ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
-      >
-        <Heart size={18} className={wished ? "fill-berry" : ""} />
-      </button>
+    <article className="group">
+      {/* The arch's rounded top would crop corner badges, so arched cards carry them along the bottom. */}
+      <div className="relative">
+        <Link to={`/cakes/${product.slug}`} className="block" aria-label={`${product.name}, from ${formatPeso(product.price)}`}>
+          <div className={`relative overflow-hidden ${arch ? "arch" : "rounded-xs"}`}>
+            <Img src={img?.url} alt={img?.alt || product.name} ratio="4 / 5" sizes={sizes} priority={priority} imgClassName="transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]" />
+            {alt && (
+              <Img src={alt.url} alt="" ratio="4 / 5" sizes={sizes} className="!absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+            )}
+            {flag && (
+              <span className={`badge absolute left-3 ${arch ? "bottom-3" : "top-3"} ${soldOut ? "bg-cocoa text-cream" : "bg-cream/95 text-berry"}`}>{flag}</span>
+            )}
+          </div>
+        </Link>
+        <button
+          type="button"
+          onClick={() => toggleWishlist(product)}
+          className={`absolute right-2.5 ${arch ? "bottom-2.5" : "top-2.5"} grid h-10 w-10 place-items-center rounded-full bg-cream/90 backdrop-blur transition hover:bg-cream ${wished ? "text-berry" : "text-cocoa"}`}
+          aria-pressed={wished}
+          aria-label={wished ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+        >
+          <Heart size={18} className={wished ? "fill-berry" : ""} />
+        </button>
+      </div>
       <div className="mt-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[0.7rem] font-semibold tracking-[0.18em] text-cocoa-soft uppercase">{product.category?.name}</p>

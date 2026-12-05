@@ -30,7 +30,7 @@ export default function Orders() {
     <>
       <StudioHeader title="Orders">Search, filter and manage every order. Click an order to update its status, payment or schedule.</StudioHeader>
       <Panel pad={false}>
-        <div className="flex flex-wrap items-center gap-2 border-b hairline p-4">
+        <div className="flex flex-wrap items-center gap-2 pb-5">
           <SearchBox value={q} onChange={setQ} placeholder="Order no., name, email, phone" />
           <Select label="Status" value={get("status")} onChange={(v) => set({ status: v })} options={opts(STATUS_LABELS, "All statuses")} />
           <Select label="Payment status" value={get("payment_status")} onChange={(v) => set({ payment_status: v })} options={opts(PAYMENT_LABELS, "All payments")} />
@@ -50,7 +50,7 @@ export default function Orders() {
           <Select label="Sort" value={get("sort")} onChange={(v) => set({ sort: v })} options={[["", "Newest first"], ["schedule", "By scheduled date"]]} />
         </div>
         {error ? (
-          <div className="p-6">
+          <div className="py-6">
             <ErrorState message={error} onRetry={reload} />
           </div>
         ) : (

@@ -48,6 +48,11 @@
 }
 
 @layer base {
+  /* Tailwind v4 draws uncoloured borders (and divide-y row lines) in the text colour.
+     The brand uses a faint cocoa hairline everywhere, so make that the default. */
+  *, ::before, ::after, ::backdrop, ::file-selector-button {
+    border-color: color-mix(in oklab, var(--color-cocoa) 14%, transparent);
+  }
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
@@ -99,6 +104,8 @@
   .lede { font-size: clamp(1.02rem, 1.3vw, 1.18rem); color: var(--color-cocoa-soft); line-height: 1.7; }
 
   .container-page { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: clamp(1.1rem, 4vw, 2.75rem); }
+  /* Full-width variant for working screens (account) — uses the side space on wide monitors */
+  .container-page.container-wide { max-width: 1840px; padding-inline: clamp(1.1rem, 2.5vw, 2.25rem); }
 
   .hairline { border-color: color-mix(in oklab, var(--color-cocoa) 14%, transparent); }
 
@@ -133,6 +140,15 @@
 
   /* Form fields */
   .field-label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: .4rem; color: var(--color-cocoa); }
+  /* Native select with the brand chevron (keeps the OS picker on phones) */
+  .field.select {
+    appearance: none; -webkit-appearance: none; cursor: pointer; text-overflow: ellipsis;
+    padding-right: 2.2rem !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2349332C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right .8rem center;
+  }
+  .field.field-sm { min-height: 42px; padding-block: .5rem; font-size: .9rem; }
+  .field.select.is-set { border-color: var(--color-berry); background-color: color-mix(in oklab, var(--color-rose) 18%, #fffdf9); }
   .field {
     width: 100%; min-height: 48px; padding: .7rem .9rem; background: #fffdf9;
     border: 1px solid color-mix(in oklab, var(--color-cocoa) 22%, transparent); border-radius: var(--radius-sm);

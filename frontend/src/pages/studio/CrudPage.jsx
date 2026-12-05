@@ -64,9 +64,9 @@ export default function CrudPage({ title, intro, endpoint, columns, fields, blan
         {intro}
       </StudioHeader>
       <Panel pad={false}>
-        {toolbar && <div className="flex flex-wrap gap-2 border-b hairline p-4">{toolbar}</div>}
+        {toolbar && <div className="flex flex-wrap gap-2 pb-5">{toolbar}</div>}
         {error ? (
-          <div className="p-6">
+          <div className="py-6">
             <ErrorState message={error} onRetry={reload} />
           </div>
         ) : (

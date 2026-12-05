@@ -42,17 +42,17 @@ export default function Reviews() {
     <>
       <StudioHeader title="Reviews">Customer reviews wait here until you publish them. Ratings update automatically. Sample reviews are labelled on the site.</StudioHeader>
       <Panel pad={false}>
-        <div className="border-b hairline p-4">
+        <div className="pb-5">
           <Select label="Status" value={status} onChange={(v) => { setStatus(v); setPage(1); }} options={[["pending", "Awaiting moderation"], ["approved", "Published"], ["rejected", "Hidden"], ["", "All reviews"]]} />
         </div>
         {error ? (
-          <div className="p-6"><ErrorState message={error} onRetry={reload} /></div>
+          <div className="py-6"><ErrorState message={error} onRetry={reload} /></div>
         ) : (
           <>
-            {!loading && !data?.data?.length && <p className="px-4 py-10 text-center text-sm text-cocoa-soft">Nothing here — all caught up.</p>}
-            <ul className={`divide-y hairline ${loading ? "opacity-50" : ""}`}>
+            {!loading && !data?.data?.length && <p className="py-12 text-center font-display text-lg text-cocoa-soft italic">Nothing here — all caught up.</p>}
+            <ul className={`divide-y hairline ${data?.data?.length ? "border-y hairline" : ""} ${loading ? "opacity-50" : ""}`}>
               {(data?.data || []).map((r) => (
-                <li key={r.id} className="flex flex-col gap-3 p-5 md:flex-row md:items-start">
+                <li key={r.id} className="flex flex-col gap-3 py-5 md:flex-row md:items-start">
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <Stars value={r.rating} />
