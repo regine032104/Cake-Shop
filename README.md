@@ -77,6 +77,16 @@ npm run build
 
 ## Deployment
 
+The production application was deployed from [commit `e7a50fe`](https://github.com/regine032104/Cake-Shop/commit/e7a50fef32bc91cf3a8d90f0e404dbec41a35989).
+
+| Provider | Live service | Deployment or dashboard |
+| --- | --- | --- |
+| Vercel | [Storefront](https://whisk-and-reverie.vercel.app/) | [Version URL](https://whisk-and-reverie-kn539rczw-promise-bridal-shop.vercel.app/) · [Deployment dashboard](https://vercel.com/promise-bridal-shop/whisk-and-reverie/4PeqiLeHEg873kisPoKnybVEBVTj) |
+| Render | [API health](https://whisk-and-reverie-api.onrender.com/api/health) | [Deployment dashboard](https://dashboard.render.com/web/srv-dc9e1i17lnhs73dn4u20/deploys/dep-dca6h9lg1s2s73anmsu0) |
+| TiDB Cloud | Production database | [Database instance dashboard](https://tidbcloud.com/tidbs/10231784536012335149/overview?orgId=1372813089209400179) |
+
+The Vercel version URL and provider dashboards may require signing in to the corresponding account.
+
 The deployment uses Vercel for the storefront, Render for the Laravel API, and TiDB Cloud for the MySQL-compatible database. Vercel rewrites `/api/*` to Render, so the storefront can use the default `VITE_API_URL=/api`. The frontend build reads `backend/database/data/catalog.json` to include category and product pages in the sitemap. [Vercel configuration](frontend/vercel.json)
 
 See the [deployment guide](docs/DEPLOYMENT.md) for the Render Docker setup, TiDB migrations, environment variables and release checks.
